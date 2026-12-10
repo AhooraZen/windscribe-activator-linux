@@ -179,8 +179,11 @@ fi
 detect_method
 sub "Target architecture: $PAC_ARCH ($METHOD)"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [[ -d "$SCRIPT_DIR/dist" ]]; then
+SCRIPT_DIR=""
+if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+if [[ -n "$SCRIPT_DIR" && -d "$SCRIPT_DIR/dist" ]]; then
     case "$METHOD" in
         pacman)  local_match="$(find "$SCRIPT_DIR/dist" -maxdepth 1 -name "${BIN_NAME}-*-${PAC_ARCH}.pkg.tar.zst" | head -n1)" ;;
         deb)     local_match="$(find "$SCRIPT_DIR/dist" -maxdepth 1 -name "${BIN_NAME}_*_${DEB_ARCH}.deb" | head -n1)" ;;
