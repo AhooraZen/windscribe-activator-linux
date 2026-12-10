@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/spec-approved@1",
+  "cases": {
+    "about_en": {
+      "hash": "208352835de402c28a9547e5e466591d4766338e37e8edab29317db3d3513103",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "bad_arg": {
+      "hash": "4238520cf99f39902883fbfe445b1a51831b869458626fae00ba219217a52103",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "bad_lang": {
+      "hash": "15514568f8e14c21350d1cf7b8785ecaf1ab0e7118b61150fe5c18faadff8bf5",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "contact_en": {
+      "hash": "0d18854fbd2c3fca8556ec74cd74a0003b57ec7f0a3c82717fa7f096f987b4dc",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "help_en": {
+      "hash": "21bbf5ae18c8909899819cf520b314363ea1210e0af8b29b35b2e6a636f06b72",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "info_en": {
+      "hash": "866f216b1316d3983433bcff41fb978979000850121b0ab8f9ea9955a91d0d75",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "info_fa": {
+      "hash": "74ffca0c6aa48cf692ec63bf28877c621afc75c1a161cd96486cd39ece8fb01b",
+      "at": "2026-12-10T13:04:07Z"
+    },
+    "version": {
+      "hash": "3ed5ad9e8ced0980d780c791218fe06624fb6f7d6404ba4cd7afeb0445e5db03",
+      "at": "2026-12-10T13:04:07Z"
+    }
+  }
+}

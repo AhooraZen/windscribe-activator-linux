@@ -1,0 +1,18 @@
+Windscribe Activator (Linux CLI)
+
+USAGE:
+  windscribe-activator [--lang <en|fa>] <COMMAND>
+
+COMMANDS:
+  status                         Show current language and Windscribe entry status
+  clean <target>                 Delete entries (net-control-port | windscribe2 | all)
+  lang [en|fa]                   Show or set persistent language (lang.cfg)
+  info                           Show usage guide
+  about                          Show application details
+  contact [--open]               Show developer GitHub (and optionally open in browser)
+  help                           Show this help message
+
+OPTIONS:
+  --lang <en|fa>                 Override language for this invocation
+  -h, --help                     Print help
+  -V, --version                  Print version

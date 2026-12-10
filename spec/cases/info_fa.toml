@@ -1,0 +1,4 @@
+bin.name = "windscribe-activator"
+args = ["--lang", "fa", "info"]
+status.code = 0
+fs.sandbox = true

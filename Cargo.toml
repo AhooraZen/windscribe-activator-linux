@@ -1,0 +1,19 @@
+[package]
+name = "windscribe-activator"
+version = "1.0.0"
+edition = "2024"
+description = "Linux CLI port of WindscribeActivator for resetting Windscribe config and activation state"
+license = "MIT"
+repository = "https://github.com/AhooraZen/windscribe-activator-linux"
+readme = "README.md"
+keywords = ["windscribe", "linux", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

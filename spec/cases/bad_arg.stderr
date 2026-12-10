@@ -1,0 +1,2 @@
+error: unknown target 'bogus' (expected 'net-control-port', 'windscribe2', or 'all')
+run with --help for usage

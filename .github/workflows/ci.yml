@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run unit and e2e tests
+        run: cargo test
+
+      - name: Lint shell scripts
+        run: |
+          bash -n install.sh uninstall.sh scripts/package.sh
+          shellcheck install.sh uninstall.sh scripts/package.sh
+
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends zstd dpkg libarchive-tools
+
+      - name: Build packages
+        run: ./scripts/package.sh
+
+      - name: Verify packages and local install/uninstall
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          dpkg-deb -I dist/*.deb
+          dpkg-deb -c dist/*.deb
+          tar --zstd -tf dist/*-linux-*.tar.zst
+          tar --zstd -tf dist/*.pkg.tar.zst
+          PREFIX="$(mktemp -d)"
+          NO_COLOR=1 ./install.sh --from dist/*-linux-*.tar.zst --prefix "$PREFIX"
+          "$PREFIX/bin/windscribe-activator" --version
+          NO_COLOR=1 ./uninstall.sh --prefix "$PREFIX"
+          test ! -e "$PREFIX/bin/windscribe-activator"
+          rm -rf "$PREFIX"

@@ -1,0 +1,18 @@
+About Windscribe Activator
+
+A lightweight, portable CLI tool to reset Windscribe activation state on Linux.
+
+⚙️ What it does:
+• Deletes NetControlPort entries under:
+  ~/.config/Windscribe/NetControlPort(.conf)
+• Deletes Windscribe2 entries under:
+  ~/.config/Windscribe/Windscribe2(.conf) and ~/.local/share/Windscribe/Windscribe2
+
+Removing these entries helps reset the activation state and clear device-count limitations.
+
+✅ Features:
+  - Portable, single static binary
+  - Real-time status feedback
+  - Bilingual: Persian (fa) & English (en)
+
+🛠️ Developer: Alvandcode
